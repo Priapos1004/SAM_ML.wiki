@@ -1,8 +1,4 @@
-# Classifier class
-
-Wrapper classes for sklearn API based models.
-
-## initialise Model
+# initialise Model
 
 <details>
 <summary><h4>use one of the following wrapper classes</h3></summary>
@@ -46,7 +42,7 @@ from sam_ml.models import LR
 model = LR(model_name="LogisticRegression (elasticnet penalty)", penalty="elasticnet", solver="saga", l1_ratio=0.5)
 ```
 
-## train model
+# train model
 
 Every classifier has a _train_- **and** _fit_-method. They both use the _fit_-method of the wrapped model, but the _train_-method returns the **train time** and the **train score** of the model (also saves the feature names for using them in the _feature_importance_-method). The _train_-method also prints the train time and score in the console if `console_out: bool = True`.
 
@@ -66,7 +62,7 @@ model = LR()
 model.train(X, y)
 ```
 
-## evaluate model
+# evaluate model
 
 The _evaluate_-method uses test data for x and y to evaluate the trained model and returns the scores as a dictionary (`{'accuracy': ..., 'precision': ..., 'recall': ..., 's_score': ..., 'l_score': ...}`). It also has parameters for an advanced scoring (see scoring page). The _evaluate_-method also prints the scores and a classification-report in the console if `console_out: bool = True`.
 
@@ -89,7 +85,7 @@ model.train(x_train, y_train)
 model.evaluate(x_test, y_test)
 ```
 
-## feature importance
+# feature importance
 
 Nearly all models have a _feature importance_-method _(excluded: KNC, GNB, BNB, GPC, QDA, BC)_. You can only use the method if you trained your model with the _train_-method _(fit-method does not work)_. The method has no input parameters.
 
