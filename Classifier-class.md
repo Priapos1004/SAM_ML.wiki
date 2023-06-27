@@ -1,7 +1,7 @@
 # initialise Model
 
 <details>
-<summary><h4>use one of the following wrapper classes</h3></summary>
+<summary>use one of the following wrapper classes</summary>
 
 * 'RandomForestClassifier': RFC
 * 'LogisticRegression': LR
