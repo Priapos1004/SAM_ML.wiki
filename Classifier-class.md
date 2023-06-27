@@ -87,7 +87,7 @@ model.evaluate(x_test, y_test)
 
 # feature importance
 
-Nearly all models have a _feature importance_-method _(excluded: KNC, GNB, BNB, GPC, QDA, BC)_. You can only use the method if you trained your model with the _train_-method _(fit-method does not work)_. The method has no input parameters.
+Nearly all models have a _feature importance_-method _(excluded: KNC, GNB, BNB, GPC, QDA, BC)_. You can only use the method if you trained your model with the _train_-method _(fit-method does not work)_. The method has no input parameters and returns a **matplotlib** `plt.show` object.
 
 example:
 ```
@@ -98,10 +98,15 @@ y = pd.Series(df.target)
 X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # train model
-from sam_ml.models import LR
+from sam_ml.models import RFC
 
-model = LR()
+model = RFC()
 model.train(X, y)
 
 model.feature_importance()
 ```
+
+generated plot:
+
+<img width="500" alt="Screenshot 2023-06-27 at 21 03 16" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/03f43d38-6989-4b44-a5ea-d0e44db89c1d">
+
