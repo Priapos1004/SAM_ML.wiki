@@ -1,3 +1,5 @@
+The classifier model are wrapper classes for _(mostly)_ sklearn models or models that meet the sklearn API estimator conditions.
+
 # initialise Model
 
 <details>
@@ -85,6 +87,10 @@ model.train(x_train, y_train)
 model.evaluate(x_test, y_test)
 ```
 
+example output (`console_out: bool = True` is default in _train_- and _evaluate_-method):
+
+<img width="500" alt="Screenshot 2023-06-28 at 11 15 06" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/77417a0f-1aed-4553-8a8f-84b2b1419a01">
+
 # feature importance
 
 Nearly all models have a _feature importance_-method _(excluded: KNC, GNB, BNB, GPC, QDA, BC)_. You can only use the method if you trained your model with the _train_-method _(fit-method does not work)_. The method has no input parameters and returns a **matplotlib** `plt.show` object.
@@ -99,10 +105,10 @@ X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # train model
 from sam_ml.models import RFC
-
 model = RFC()
 model.train(X, y)
 
+# plot feature importance
 model.feature_importance()
 ```
 
