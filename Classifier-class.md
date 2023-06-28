@@ -193,7 +193,20 @@ model.cross_validation_small_data(X, y)
 
 # hyperparameter tuning
 
-Every wrapper class has the attribute **grid** which is a ConfigSpace.Configuration (see [ConfigSpace API](https://automl.github.io/ConfigSpace/main/)) and defines the hyperparameter space of the model that shall be searched. The values in it are researched values that work often pretty good. You can overwrite the grid with `replace_grid(self, new_grid: ConfigurationSpace)`. Both following methods try out **n_trails** configurations of the model and evaluate them with **cv_num** cross-validation splits (or with all-vs-one cross validation if `small_data_eval: bool = True`). You can define the scoring that shall be used to evaluate the best model (see scoring page).
+Every wrapper class has the attribute **grid** which is a ConfigSpace.Configuration (see [ConfigSpace API](https://automl.github.io/ConfigSpace/main/)) and defines the hyperparameter space of the model that shall be searched. The values in it are researched values that work often pretty good. You can overwrite the grid with `replace_grid(self, new_grid: ConfigurationSpace)`. Both following methods try out **n_trails** configurations of the model and evaluate them with **cv_num** cross-validation splits (or with all-vs-one cross validation if `small_data_eval: bool = True`). You can define the scoring that shall be used to evaluate the best model (see scoring page). You can get one random parameter set with the _get_random_config_-method (returns dict) and **n_trails** parameter sets with the _get_random_configs_-method (returns list of ConfigSpace.Configuration). The _get_random_configs_-method can also returns less than **n_trails** parameter sets (the duplicates are removed in the end).
+
+example
+```
+# initialise model
+from sam_ml.models import RFC
+model = RFC()
+
+# get random config
+config = model.get_random_config()
+
+# get random configs
+configs = model.get_random_configs(n_trails=10)
+```
 
 ## randomCVsearch
 
