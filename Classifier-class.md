@@ -72,7 +72,7 @@ model.train(X, y)
 
 # evaluate model
 
-The _evaluate_-method uses test data for x and y to evaluate the trained model and returns the scores as a dictionary (`{'accuracy': ..., 'precision': ..., 'recall': ..., 's_score': ..., 'l_score': ...}`). It also has parameters for an advanced scoring (see scoring page). The _evaluate_-method also prints the scores and a classification-report in the console if `console_out: bool = True`. You can also use the _evaluate_score_-method that uses additionally the **scoring** parameter and only returns a float of the chosen score.
+The _evaluate_-method uses test data for x and y to evaluate the trained model and returns the scores as a dictionary (`{'accuracy': ..., 'precision': ..., 'recall': ..., 's_score': ..., 'l_score': ...}`). It also has parameters for an advanced scoring (see [scoring page](https://github.com/Priapos1004/SAM_ML/wiki#scoring)). The _evaluate_-method also prints the scores and a classification-report in the console if `console_out: bool = True`. You can also use the _evaluate_score_-method that uses additionally the **scoring** parameter and only returns a float of the chosen score.
 
 example (_evaluate_-method):
 
@@ -143,7 +143,7 @@ generated plot:
 
 # cross-validation
 
-The results of both of the following methods will be saved in the attribute **cv_scores: dict[str, float]** of the wrapper class. The returned scores are "accuracy", "precision", "recall", "s_score", "l_score", train_score", and "train_time" (see scoring page). In both methods, you can change the scoring parameters for the scores that will be saved. The methods will print the scores in the console if `console_out: bool = True`.
+The results of both of the following methods will be saved in the attribute **cv_scores: dict[str, float]** of the wrapper class. The returned scores are "accuracy", "precision", "recall", "s_score", "l_score", train_score", and "train_time" (see [scoring page](https://github.com/Priapos1004/SAM_ML/wiki#scoring)). In both methods, you can change the scoring parameters for the scores that will be saved. The methods will print the scores in the console if `console_out: bool = True`.
 
 ## random splits
 
@@ -193,7 +193,7 @@ model.cross_validation_small_data(X, y)
 
 # hyperparameter tuning
 
-Every wrapper class has the attribute **grid** which is a ConfigSpace.Configuration (see [ConfigSpace API](https://automl.github.io/ConfigSpace/main/)) and defines the hyperparameter space of the model that shall be searched. The values in it are researched values that work often pretty good. You can overwrite the grid with `replace_grid(self, new_grid: ConfigurationSpace)`. Both following methods try out **n_trails** configurations of the model and evaluate them with **cv_num** cross-validation splits (or with all-vs-one cross validation if `small_data_eval: bool = True`). You can define the scoring that shall be used to evaluate the best model (see scoring page). You can get one random parameter set with the _get_random_config_-method (returns dict) and **n_trails** parameter sets with the _get_random_configs_-method (returns list of ConfigSpace.Configuration). The _get_random_configs_-method can also return less than **n_trails** parameter sets (the duplicates are removed in the end).
+Every wrapper class has the attribute **grid** which is a ConfigSpace.Configuration (see [ConfigSpace API](https://automl.github.io/ConfigSpace/main/)) and defines the hyperparameter space of the model that shall be searched. The values in it are researched values that work often pretty good. You can overwrite the grid with `replace_grid(self, new_grid: ConfigurationSpace)`. Both following methods try out **n_trails** configurations of the model and evaluate them with **cv_num** cross-validation splits (or with all-vs-one cross validation if `small_data_eval: bool = True`). You can define the scoring that shall be used to evaluate the best model (see [scoring page](https://github.com/Priapos1004/SAM_ML/wiki#scoring)). You can get one random parameter set with the _get_random_config_-method (returns dict) and **n_trails** parameter sets with the _get_random_configs_-method (returns list of ConfigSpace.Configuration). The _get_random_configs_-method can also return less than **n_trails** parameter sets (the duplicates are removed in the end).
 
 example:
 ```
