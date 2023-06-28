@@ -72,9 +72,9 @@ model.train(X, y)
 
 # evaluate model
 
-The _evaluate_-method uses test data for x and y to evaluate the trained model and returns the scores as a dictionary (`{'accuracy': ..., 'precision': ..., 'recall': ..., 's_score': ..., 'l_score': ...}`). It also has parameters for an advanced scoring (see scoring page). The _evaluate_-method also prints the scores and a classification-report in the console if `console_out: bool = True`.
+The _evaluate_-method uses test data for x and y to evaluate the trained model and returns the scores as a dictionary (`{'accuracy': ..., 'precision': ..., 'recall': ..., 's_score': ..., 'l_score': ...}`). It also has parameters for an advanced scoring (see scoring page). The _evaluate_-method also prints the scores and a classification-report in the console if `console_out: bool = True`. You can also use the _evaluate_score_-method that uses additionally the **scoring** parameter and only returns a float of the chosen score.
 
-example:
+example (_evaluate_-method):
 
 ```
 # load data
@@ -96,6 +96,25 @@ model.evaluate(x_test, y_test)
 example output (`console_out: bool = True` is default in _train_- and _evaluate_-method):
 
 <img width="500" alt="Screenshot 2023-06-28 at 11 15 06" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/77417a0f-1aed-4553-8a8f-84b2b1419a01">
+
+example (_evaluate_score_-method):
+```
+# load data
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+df = load_iris()
+y = pd.Series(df.target)
+X = pd.DataFrame(df.data, columns=df.feature_names)
+x_train, x_test, y_train, y_test = train_test_split(X,y, train_size=0.80, random_state=42)
+
+# train and evaluate model
+from sam_ml.models import LR
+
+model = LR()
+model.train(x_train, y_train)
+recall = model.evaluate_score(x_test, y_test, scoring="recall")
+print(f"recall: {recall}")
+```
 
 # feature importance
 
@@ -174,7 +193,7 @@ model.cross_validation_small_data(X, y)
 
 # hyperparameter tuning
 
-Every wrapper class has the attribute **grid** which is a ConfigSpace.Configuration (see [ConfigSpace API](https://automl.github.io/ConfigSpace/main/)) and defines the hyperparameter space of the model that shall be searched. The values in it are researched values that work often pretty good. You can overwrite the grid with `replace_grid(self, new_grid: ConfigurationSpace)`. Both following methods try out **n_trails** configurations of the model and evaluate them with **cv_num** cross-validation splits (or with all-vs-one cross validation if `small_data_eval: bool = True`). You can define the scoring that shall be used to evaluate the best model and return its hyperparameters and score as a tuple (see scoring page).
+Every wrapper class has the attribute **grid** which is a ConfigSpace.Configuration (see [ConfigSpace API](https://automl.github.io/ConfigSpace/main/)) and defines the hyperparameter space of the model that shall be searched. The values in it are researched values that work often pretty good. You can overwrite the grid with `replace_grid(self, new_grid: ConfigurationSpace)`. Both following methods try out **n_trails** configurations of the model and evaluate them with **cv_num** cross-validation splits (or with all-vs-one cross validation if `small_data_eval: bool = True`). You can define the scoring that shall be used to evaluate the best model (see scoring page).
 
 ## randomCVsearch
 
@@ -216,4 +235,36 @@ model = RFC()
 # use smac_search
 best_hyperparam = model.smac_search(X, y, n_trails=20, cv_num=5, scoring="recall")
 print(f"best hyperparameters: {best_hyperparam}")
+```
+
+# save model
+
+You can save all models with the build-in _save_model_-method as a pickle file (see [documentation](https://docs.python.org/3/library/pickle.html)). Set the location for the pickle file with the parameter **path**. If `only_estimator: bool = True`, only the wrapped model will be saved and not the wrapper class object.
+
+example:
+```
+# initialise model
+from sam_ml.models import RFC
+model = RFC()
+
+# save model
+model.save_model(path="rfc.pkl", only_estimator=False)
+```
+
+# load model
+
+You can load every saved wrapper class object with the _load_-method in the Classifier library or every wrapper class (because the method is static). Set the location for the pickle file with the parameter **path**.
+
+example (all versions are equal):
+```
+from sam_ml.models import RFC, LR, Classifier
+
+# version 1 (original wrapper class)
+model1 = RFC.load_model(path="rfc.pkl")
+
+# version 2 (other wrapper class)
+model2 = LR.load_model(path="rfc.pkl")
+
+# version 3 (use Classifier class)
+model3 = Classifier.load_model(path="rfc.pkl")
 ```
