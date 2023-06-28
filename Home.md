@@ -14,3 +14,53 @@ os.environ["SAM_ML_LOG_LEVEL"] = "debug"
 
 from sam_ml.models import LR
 ```
+
+# scoring
+
+In the library are different metrics used for evaluating models. The parameters used for this are the following:
+
+* scoring: str --- parameter to define scoring (e.g. which score to use to optimise hyperparameters)
+* avg: str --- how shall the average of precision and recall be calculated (e.g. "micro", "weighted", "binary")
+* pos_label: int or str --- which class to priorities
+* secondary_scoring: str --- weights the scoring (only for scoring='s_score'/'l_score') _(see below)_
+* strength: int --- higher weight for the preferred secondary_scoring/pos_label (only for scoring='s_score'/'l_score') _(see below)_
+
+and the scores are **accuracy**, **precision**, **recall**, **s_score**, and **l_score**.
+
+**NOTE:** You can also just ignore **avg**/**pos_label**/**secondary_scoring**/**strength** and just use **scoring** with _precision_/_recall_/_accuracy_.
+
+## advanced scoring with s_score/l_score
+
+In addition to the "normal" metrics, the library also uses two scores s_score and l_score which try to improve the search for good models in hyperparameter search and finding the best model. **Core idea:**
+
+* **secondary_scoring** and **pos_label** to priorities metrics/classes in optimization
+* **strength** to set how much the priorization is compared to scores in all the other metrics/classes
+* always includes all metrics/classes and punishes really bad scores in one metric/class
+
+Both scores uses a function that is applied to precision and recall (rescales values) and afterwards the precision and recall of the different classes are multiplied (potentiated with **strength** parameter for class **pos_label** and metrics **secondary_scoring**).
+
+* s_score function: $s(x) = \sqrt{\frac{1}{{1 + \exp\left(12\cdot(0.5-x)\right)}}}$
+* l_score function: $l(x) = 1 - \left(0.5 - 0.5\cdot\cos\left((x-1)\cdot\pi\right)\right)^4$
+
+**possible values:**
+
+* secondary_scoring:
+  * None: no preference between precision and recall
+  * 'precision': take precision more into account
+  * 'recall': take recall more into account
+* pos_label:
+  * pos_label > 0: take <secondary_scoring> in class <pos_label> more into account
+  * pos_label = -1: handle all classes the same
+* strength: higher strength means a higher weight for the preferred **secondary_scoring**/**pos_label**
+
+**example:** I want to optimise _precision_ in class 2 (classes 0, 1, 2, 3) and also not lose to much _recall_ in optimisation (prevent 100% _precision_ and 0.01% _recall_).
+
+```
+scoring = "s_score"
+avg = "macro"
+pos_label = 2
+secondary_scoring = "precision"
+strength = 4
+```
+
+Now I can play around with **strength** to priorities _precision_ stronger or less. I could also change **avg**, but often I just leave it at "macro".
