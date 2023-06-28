@@ -1,4 +1,10 @@
-The classifier model are wrapper classes for _(mostly)_ sklearn models or models that meet the sklearn API estimator conditions.
+The classifier model are wrapper classes for _(mostly)_ sklearn models or models that meet the sklearn API estimator conditions. This means every model and also wrapper has the following methods:
+
+* fit(x_train: pd.DataFrame, y_train: pd.Series) -> None --- trains the model
+* predict(x_test: pd.DataFrame) -> list with predictions --- predicts y values for given x values
+* score(x_train: pd.DataFrame, y_train: pd.Series) -> float --- returns train score of model on train data
+* get_params(self, deep: bool = True) -> dict --- returns parameters of model (see [sklearn API](https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html))
+* set_params(self, **params) -> self --- change parameters of model (see [sklearn API](https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html))
 
 # initialise Model
 
@@ -116,3 +122,98 @@ generated plot:
 
 <img width="500" alt="Screenshot 2023-06-27 at 21 03 16" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/03f43d38-6989-4b44-a5ea-d0e44db89c1d">
 
+# cross-validation
+
+The results of both of the following methods will be saved in the attribute **cv_scores: dict[str, float]** of the wrapper class. The returned scores are "accuracy", "precision", "recall", "s_score", "l_score", train_score", and "train_time" (see scoring page). In both methods, you can change the scoring parameters for the scores that will be saved. The methods will print the scores in the console if `console_out: bool = True`.
+
+## random splits
+
+The _cross_validation_-method does **cv_num** random splits of the data.
+
+example:
+```
+# load data
+from sklearn.datasets import load_iris
+df = load_iris()
+y = pd.Series(df.target)
+X = pd.DataFrame(df.data, columns=df.feature_names)
+
+# train model
+from sam_ml.models import RFC
+model = RFC()
+
+# cross validation
+model.cross_validation(X, y, cv_num=5)
+```
+
+## all-vs-one
+
+In the _cross_validation_small_data_-method, the model will be trained on all datapoints except one and then tested on this last one. This will be repeated for all datapoints so that we have our predictions for all datapoints.
+
+**Advantage:** optimal use of information for training
+
+**Disadvantage:** long train time
+
+This concept is very useful for small datasets (datapoints < 150) because the long train time is still not too long and especially with a small amount of information for the model, it is important to use all the information one has for the training.
+
+example:
+```
+# load data
+from sklearn.datasets import load_iris
+df = load_iris()
+y = pd.Series(df.target)
+X = pd.DataFrame(df.data, columns=df.feature_names)
+
+# train model
+from sam_ml.models import RFC
+model = RFC()
+
+# cross validation
+model.cross_validation_small_data(X, y)
+```
+
+# hyperparameter tuning
+
+Every wrapper class has the attribute **grid** which is a ConfigSpace.Configuration (see [ConfigSpace API](https://automl.github.io/ConfigSpace/main/)) and defines the hyperparameter space of the model that shall be searched. The values in it are researched values that work often pretty good. You can overwrite the grid with `replace_grid(self, new_grid: ConfigurationSpace)`. Both following methods try out **n_trails** configurations of the model and evaluate them with **cv_num** cross-validation splits (or with all-vs-one cross validation if `small_data_eval: bool = True`). You can define the scoring that shall be used to evaluate the best model and return its hyperparameters and score as a tuple (see scoring page).
+
+## randomCVsearch
+
+The _randomCVsearch_-method will try out random configurations from the hyperparameter space and returns the best hyperparameter set and its score.
+
+example:
+```
+# load data
+from sklearn.datasets import load_iris
+df = load_iris()
+y = pd.Series(df.target)
+X = pd.DataFrame(df.data, columns=df.feature_names)
+
+# initialise model
+from sam_ml.models import RFC
+model = RFC()
+
+# use randomCVsearch
+best_hyperparam, best_score = model.randomCVsearch(X, y, n_trails=20, cv_num=5, scoring="recall")
+print(f"best hyperparameters: {best_hyperparam}, score: {best_score}")
+```
+
+## smac_search
+
+The _smac_search_-method will more "intelligent" search your hyperparameter space than the randomCVsearch and returns the best hyperparameter set. Additionally to the **n_trails** parameter, it also takes a **walltime_limit** parameter that defines the maximum time in seconds that the search will take. After this time, the best hyperparameter set so far will be returned. (it uses the **HyperparameterOptimizationFacade** of the SMAC3 library, see [documentation](https://automl.github.io/SMAC3/main/))
+
+example:
+```
+# load data
+from sklearn.datasets import load_iris
+df = load_iris()
+y = pd.Series(df.target)
+X = pd.DataFrame(df.data, columns=df.feature_names)
+
+# initialise model
+from sam_ml.models import RFC
+model = RFC()
+
+# use smac_search
+best_hyperparam = model.smac_search(X, y, n_trails=20, cv_num=5, scoring="recall")
+print(f"best hyperparameters: {best_hyperparam}")
+```
