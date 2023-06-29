@@ -95,7 +95,7 @@ model.evaluate(x_test, y_test)
 
 example output (`console_out: bool = True` is default in _train_- and _evaluate_-method):
 
-<img width="500" alt="Screenshot 2023-06-28 at 11 15 06" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/77417a0f-1aed-4553-8a8f-84b2b1419a01">
+<img width="500" alt="evaluate method console output" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/77417a0f-1aed-4553-8a8f-84b2b1419a01">
 
 example (_evaluate_score_-method):
 ```
@@ -139,7 +139,7 @@ model.feature_importance()
 
 generated plot:
 
-<img width="500" alt="Screenshot 2023-06-27 at 21 03 16" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/03f43d38-6989-4b44-a5ea-d0e44db89c1d">
+<img width="500" alt="feature importance plot" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/03f43d38-6989-4b44-a5ea-d0e44db89c1d">
 
 # cross-validation
 
@@ -228,6 +228,10 @@ model = RFC()
 best_hyperparam, best_score = model.randomCVsearch(X, y, n_trails=20, cv_num=5, scoring="recall")
 print(f"best hyperparameters: {best_hyperparam}, score: {best_score}")
 ```
+
+NOTE: if you interrupt the keyboard during the run of randomCVsearch, the interim result will be returned:
+
+<img width="500" alt="Keyboard interrupt randomCVsearch" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/3165fae3-d031-4bbe-8214-0d25164a7e62">
 
 ## smac_search
 
