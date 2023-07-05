@@ -96,4 +96,4 @@ secondary_scoring = "precision"
 strength = 4
 ```
 
-Now I can play around with **strength** to priorities _precision_ stronger or less. (the **avg** parameter does not affect _s_score_ and _l_score_, but it is relevant for the calculation of the precision and recall scores in the results (e.g. **avg="macro"** can lead to misinterpretation of the results if one class performs very well and the other class not a bit)).
+Now I can play around with **strength** to priorities _precision_ stronger or less. (the **avg** parameter does not affect _s_score_ and _l_score_, but it is relevant for the calculation of the precision and recall scores in the results (e.g. **avg="macro"** can lead to misinterpretation of the results if the models perform in some classes very well and the other classes not a bit)).
