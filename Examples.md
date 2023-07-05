@@ -21,7 +21,7 @@ x_train, x_test, y_train, y_test = train_test_split(X,y, train_size=0.80, random
 from sam_ml.models import CTest
 
 # initialise search class
-ctest = CTest(models = "all", vectorizer = None, scaler = None, selector = None, sampler = "ros")
+ctest = CTest(models = "all", scaler = None, selector = None, sampler = "ros")
 
 # start randomCVsearch with 5 configurations per model type and evaluate the best parameters
 ctest.find_best_model_randomCV(x_train,y_train,x_test,y_test, scoring="s_score", avg="binary", pos_label=1, secondary_scoring="precision", strength=3, n_trails=5, cv_num=3)
