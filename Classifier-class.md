@@ -233,7 +233,7 @@ NOTE: if you interrupt the keyboard during the run of randomCVsearch, the interi
 
 <img width="500" alt="Keyboard interrupt randomCVsearch" src="https://github.com/Priapos1004/SAM_ML/assets/76175242/3165fae3-d031-4bbe-8214-0d25164a7e62">
 
-## smac_search
+## smac_search _[only in the version `with_swig`]_
 
 The _smac_search_-method will more "intelligent" search your hyperparameter space than the randomCVsearch and returns the best hyperparameter set. Additionally to the **n_trails** parameter, it also takes a **walltime_limit** parameter that defines the maximum time in seconds that the search will take. After this time, the best hyperparameter set so far will be returned. (it uses the **HyperparameterOptimizationFacade** of the SMAC3 library, see [documentation](https://automl.github.io/SMAC3/main/))
 
