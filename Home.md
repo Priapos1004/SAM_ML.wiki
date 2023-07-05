@@ -2,9 +2,13 @@
 
 I will try to explain the different classes, functions, and features from sam_ml in this wiki.
 
-# logging
+# global variables
 
-You can set the log level of the sam_ml library with the environment variable `SAM_ML_LOG_LEVEL`. You have to set this before the first import of the sam_ml library. _(the default value is log level 'info')_
+You have to set the global variables before the first import of the **sam_ml** library.
+
+## logging
+
+You can set the log level of the sam_ml library with the environment variable `SAM_ML_LOG_LEVEL`. _(the default value is log level 'info')_
 
 example:
 
@@ -14,6 +18,36 @@ os.environ["SAM_ML_LOG_LEVEL"] = "debug"
 
 from sam_ml.models import LR
 ```
+
+## n_jobs
+
+Some functions in sklearn like crossvalidate and also some models like RandomForestClassifier have a parameter **n_jobs** for parallel running. In sam_ml, this is set to _"-1"_ (use all capacity) as default. You can change it with the global variable `SAM_ML_N_JOBS`. Possible values are _"-1"_, _"none"_ (no parallelisation), or _"\<positiv integer\>"_ (for number of workers).
+
+example:
+
+```
+import os
+os.environ["SAM_ML_N_JOBS"] = "-1"
+
+from sam_ml.models import LR
+```
+
+_NOTE: this was added because of some issues with the **n_jobs** parameter on a windows virtual machine._
+
+## sounds_on
+
+The functions in the class `CTest` make a microwave-finish-sound when they trained the model so that the DataScientist knows that they are finished if he/she/it is doing something else in the train time. In sam_ml, this is set to "True" (make sound) as default. You can change it with the global variable `SAM_ML_SOUND_ON`. Possible values are _"True"_ and _"False"_.
+
+example:
+
+```
+import os
+os.environ["SAM_ML_SOUND_ON"] = "True"
+
+from sam_ml.models import LR
+```
+
+_NOTE: this was added because of some issues when the running machine has no audio output (e.g. GitHub actions)._
 
 # scoring
 
