@@ -65,7 +65,7 @@ and the scores are **accuracy**, **precision**, **recall**, **s_score**, and **l
 
 ## advanced scoring with s_score/l_score
 
-In addition to the "normal" metrics, the library also uses two scores s_score and l_score which try to improve the search for good models in hyperparameter search and finding the best model. **Core idea:**
+In addition to the "normal" metrics, the library also uses two scores `s_score` and `l_score` which help to improve the search for good models in hyperparameter search and finding the best model. **Core idea:**
 
 * **secondary_scoring** and **pos_label** to priorities metrics/classes in optimization
 * **strength** to set how much the priorization is compared to scores in all the other metrics/classes
@@ -91,10 +91,9 @@ Both scores uses a function that is applied to precision and recall (rescales va
 
 ```
 scoring = "s_score"
-avg = "macro"
 pos_label = 2
 secondary_scoring = "precision"
 strength = 4
 ```
 
-Now I can play around with **strength** to priorities _precision_ stronger or less. I could also change **avg**, but often I just leave it at "macro".
+Now I can play around with **strength** to priorities _precision_ stronger or less. (the **avg** parameter does not affect _s_score_ and _l_score_, but it is relevant for the calculation of the precision and recall scores in the results (e.g. **avg="macro"** can lead to misinterpretation of the results if one class performs very well and the other class not a bit)).
