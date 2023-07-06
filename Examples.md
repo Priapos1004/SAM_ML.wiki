@@ -2,9 +2,13 @@ Here are some examples how to use the library. I hope this helps a bit :-)
 
 # recommended usage
 
-## binary classification
+I recommend to use the _find_best_model_randomCV_-method to find the best model type for your problem/data. After this you can use the _randomCVsearch_- or _smac_search_-methods _(from Pipeline/Classifier class)_ to optimise the best model types even more.
 
-### precision optimisation of label 1 (underrepresented)
+## overview of model type performances
+
+### binary classification
+
+**precision optimisation of label 1 (underrepresented)**
 
 This example is very relevant because a lot of real life use-cases have an underrepresented label that shall be predicted with a high precision _(e.g. who will not repay the loan?)_. Therefore, the underrepresented label will be upsampled _(here: RandomOverSampling)_. In the following code, we also scale the data because some model need normalised values _(here: StandardScaler)_.
 
