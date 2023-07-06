@@ -6,7 +6,7 @@ Here are some examples how to use the library. I hope this helps a bit :-)
 
 ### precision optimisation of label 1 (underrepresented)
 
-This example is very relevant because a lot of real life use-cases have an underrepresented label that shall be predicted with a high precision _(e.g. who will not repay the loan?)_. Therefore, the underrepresented label will be upsampled _(here: RandomOverSampling)_.
+This example is very relevant because a lot of real life use-cases have an underrepresented label that shall be predicted with a high precision _(e.g. who will not repay the loan?)_. Therefore, the underrepresented label will be upsampled _(here: RandomOverSampling)_. In the following code, we also scale the data because some model need normalised values _(here: StandardScaler)_.
 
 ```
 # load data (replace with real data)
@@ -21,7 +21,7 @@ x_train, x_test, y_train, y_test = train_test_split(X,y, train_size=0.80, random
 from sam_ml.models import CTest
 
 # initialise search class
-ctest = CTest(models = "all", scaler = None, selector = None, sampler = "ros")
+ctest = CTest(models = "all", scaler = "standard", selector = None, sampler = "ros")
 
 # start randomCVsearch with 5 configurations per model type and evaluate the best parameters
 ctest.find_best_model_randomCV(x_train,y_train,x_test,y_test, scoring="s_score", avg="binary", pos_label=1, secondary_scoring="precision", strength=3, n_trails=5, cv_num=3)
@@ -30,4 +30,4 @@ ctest.find_best_model_randomCV(x_train,y_train,x_test,y_test, scoring="s_score",
 score_df = ctest.output_scores_as_pd(sort_by=["s_score", "train_time"])
 ```
 
-You can play around with **n_trails** _(number of configurations per model type to try)_, **cv_num** _(number of cross validation splits for evaluating each configuration)_, and **strength** _(prioritisation of precision compared to recall; the larger the value, the less will recall be considered)_ to find better models. You could also set **scaler = "standard"** to normalise the input data or use **selector="kbest"** to use only the top 10 features in training and predicting.
+You can play around with **n_trails** _(number of configurations per model type to try)_, **cv_num** _(number of cross validation splits for evaluating each configuration)_, and **strength** _(prioritisation of precision compared to recall; the larger the value, the less will recall be considered)_ to find better models. You could also set **selector="kbest"** to use only the top 10 features in training and predicting.
