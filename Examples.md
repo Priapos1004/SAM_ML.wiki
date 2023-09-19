@@ -22,7 +22,7 @@ X = pd.DataFrame(df.data, columns=df.feature_names)
 x_train, x_test, y_train, y_test = train_test_split(X,y, train_size=0.80, random_state=42)
 
 # start modelling
-from sam_ml.models import CTest
+from sam_ml.models.classifier import CTest
 
 # initialise search class
 ctest = CTest(models = "all", scaler = "standard", selector = None, sampler = "ros")
