@@ -37,7 +37,7 @@ Additionally, you can add all parameters of the wrapped model.
 example 1:
 
 ```
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 
 model = LR()
 ```
@@ -45,7 +45,7 @@ model = LR()
 example 2:
 
 ```
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 
 model = LR(model_name="LogisticRegression (elasticnet penalty)", penalty="elasticnet", solver="saga", l1_ratio=0.5)
 ```
@@ -64,7 +64,7 @@ y = pd.Series(df.target)
 X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # train model
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 
 model = LR()
 model.train(X, y)
@@ -86,7 +86,7 @@ X = pd.DataFrame(df.data, columns=df.feature_names)
 x_train, x_test, y_train, y_test = train_test_split(X,y, train_size=0.80, random_state=42)
 
 # train and evaluate model
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 
 model = LR()
 model.train(x_train, y_train)
@@ -108,7 +108,7 @@ X = pd.DataFrame(df.data, columns=df.feature_names)
 x_train, x_test, y_train, y_test = train_test_split(X,y, train_size=0.80, random_state=42)
 
 # train and evaluate model
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 
 model = LR()
 model.train(x_train, y_train)
@@ -129,7 +129,7 @@ y = pd.Series(df.target)
 X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # train model
-from sam_ml.models import RFC
+from sam_ml.models.classifier import RFC
 model = RFC()
 model.train(X, y)
 
@@ -158,7 +158,7 @@ y = pd.Series(df.target)
 X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # train model
-from sam_ml.models import RFC
+from sam_ml.models.classifier import RFC
 model = RFC()
 
 # cross validation
@@ -184,7 +184,7 @@ y = pd.Series(df.target)
 X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # train model
-from sam_ml.models import RFC
+from sam_ml.models.classifier import RFC
 model = RFC()
 
 # cross validation
@@ -198,7 +198,7 @@ Every wrapper class has the attribute **grid** which is a ConfigSpace.Configurat
 example:
 ```
 # initialise model
-from sam_ml.models import RFC
+from sam_ml.models.classifier import RFC
 model = RFC()
 
 # get random config
@@ -221,7 +221,7 @@ y = pd.Series(df.target)
 X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # initialise model
-from sam_ml.models import RFC
+from sam_ml.models.classifier import RFC
 model = RFC()
 
 # use randomCVsearch
@@ -246,7 +246,7 @@ y = pd.Series(df.target)
 X = pd.DataFrame(df.data, columns=df.feature_names)
 
 # initialise model
-from sam_ml.models import RFC
+from sam_ml.models.classifier import RFC
 model = RFC()
 
 # use smac_search
@@ -261,7 +261,7 @@ You can save all models with the build-in _save_model_-method as a pickle file (
 example:
 ```
 # initialise model
-from sam_ml.models import RFC
+from sam_ml.models.classifier import RFC
 model = RFC()
 
 # save model
@@ -270,18 +270,15 @@ model.save_model(path="rfc.pkl", only_estimator=False)
 
 # load model
 
-You can load every saved wrapper class object with the _load_-method in the Classifier library or every wrapper class (because the method is static). Set the location for the pickle file with the parameter **path**.
+You can load every saved wrapper class object with the _load_-method in the Subclasses of the Classifier class (because the method is static). Set the location for the pickle file with the parameter **path**.
 
 example (all versions are equal):
 ```
-from sam_ml.models import RFC, LR, Classifier
+from sam_ml.models.classifier import RFC, LR
 
 # version 1 (original wrapper class)
 model1 = RFC.load_model(path="rfc.pkl")
 
 # version 2 (other wrapper class)
 model2 = LR.load_model(path="rfc.pkl")
-
-# version 3 (use Classifier class)
-model3 = Classifier.load_model(path="rfc.pkl")
 ```
