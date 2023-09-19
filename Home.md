@@ -16,7 +16,7 @@ example:
 import os
 os.environ["SAM_ML_LOG_LEVEL"] = "debug"
 
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 ```
 
 ## n_jobs
@@ -29,7 +29,7 @@ example:
 import os
 os.environ["SAM_ML_N_JOBS"] = "-1"
 
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 ```
 
 _NOTE: this was added because of some issues with the **n_jobs** parameter on a windows virtual machine._
@@ -44,7 +44,7 @@ example:
 import os
 os.environ["SAM_ML_SOUND_ON"] = "True"
 
-from sam_ml.models import LR
+from sam_ml.models.classifier import LR
 ```
 
 _NOTE: this was added because of some issues when the running machine has no audio output (e.g. GitHub actions)._
