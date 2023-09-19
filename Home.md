@@ -4,7 +4,7 @@ I will try to explain the different classes, functions, and features from sam_ml
 
 # global variables
 
-You have to set the global variables before the first import of the **sam_ml** library.
+You have to set the global variables before the first import of the **sam_ml** library if you want to use them.
 
 ## logging
 
@@ -48,6 +48,23 @@ from sam_ml.models.classifier import LR
 ```
 
 _NOTE: this was added because of some issues when the running machine has no audio output (e.g. GitHub actions)._
+
+## scoring variables
+
+The following global variables are for setting the scoring parameters at the start of your code so that you do not have to worry about setting the parameters in every function.
+
+example:
+
+```
+import os
+os.environ["SAM_ML_AVG"] = "macro"
+os.environ["SAM_ML_POS_LABEL"] = "-1"
+os.environ["SAM_ML_SCORING"] = "s_score"
+os.environ["SAM_ML_SECONDARY_SCORING"] = "none"
+os.environ["SAM_ML_STRENGTH"] = "3"
+
+from sam_ml.models.classifier import LR
+```
 
 # scoring
 
