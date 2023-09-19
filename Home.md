@@ -51,7 +51,17 @@ _NOTE: this was added because of some issues when the running machine has no aud
 
 ## scoring variables
 
-The following global variables are for setting the scoring parameters at the start of your code so that you do not have to worry about setting the parameters in every function.
+The following global variables are for setting the scoring parameters at the start of your code so that you do not have to worry about setting the parameters in every function. The values can be the following:
+
+- `SAM_ML_AVG` has to be 'none', 'micro', 'macro', 'binary', or 'weighted'
+
+- `SAM_ML_POS_LABEL` has to be '-1' or a string of an integer greater or equal 0
+
+- `SAM_ML_SCORING` has to be 'precision', 'recall', 'accuracy', 's_score', or 'l_score'
+
+- `SAM_ML_SECONDARY_SCORING` has to be 'none', 'precision' or 'recall'
+
+- `SAM_ML_STRENGTH` has to be a string of a integer greater-equal 1
 
 example:
 
